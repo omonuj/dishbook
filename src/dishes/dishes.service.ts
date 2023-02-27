@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { User } from '../auth/user.entity';
 import { Dish } from './dish.entity';
 import { DishesRepository } from './dishes.repository';
+import { CreateDishDto } from './dto/create-dish.dto';
 
 @Injectable()
 export class DishesService {
@@ -13,5 +14,9 @@ export class DishesService {
 
   listDishes(owner: User): Promise<Dish[]> {
     return this.dishes.findDishes(owner);
+  }
+
+  addDish(createDishDto: CreateDishDto, owner: User): Promise<Dish> {
+    return this.dishes.addDish(createDishDto, owner);
   }
 }
