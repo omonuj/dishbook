@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { GetUser } from '../auth/get-user.decorator';
 import { User } from '../auth/user.entity';
 import { Dish } from './dish.entity';
@@ -12,6 +12,11 @@ export class DishesController {
   @Get()
   list(@GetUser() owner: User): Promise<Dish[]> {
     return this.dishesService.listDishes(owner);
+  }
+
+  @Get('/:id')
+  findOne(@Param('id') id: string, @GetUser() owner: User): Promise<Dish> {
+    return this.dishesService.findOne(id, owner);
   }
 
   @Post()
