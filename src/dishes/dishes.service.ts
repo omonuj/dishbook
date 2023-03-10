@@ -4,6 +4,7 @@ import { User } from '../auth/user.entity';
 import { Dish } from './dish.entity';
 import { DishesRepository } from './dishes.repository';
 import { CreateDishDto } from './dto/create-dish.dto';
+import { GetDishesFilterDto } from './dto/get-dishes-filter.dto';
 
 @Injectable()
 export class DishesService {
@@ -12,8 +13,8 @@ export class DishesService {
     private readonly dishes: DishesRepository,
   ) {}
 
-  listDishes(owner: User): Promise<Dish[]> {
-    return this.dishes.findDishes(owner);
+  listDishes(filterDto: GetDishesFilterDto, owner: User): Promise<Dish[]> {
+    return this.dishes.findDishes(filterDto, owner);
   }
 
   async findOne(id: string, owner: User): Promise<Dish> {
