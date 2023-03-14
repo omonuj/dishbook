@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { GetUser } from '../auth/get-user.decorator';
 import { User } from '../auth/user.entity';
 import { Dish } from './dish.entity';
@@ -7,6 +16,7 @@ import { CreateDishDto } from './dto/create-dish.dto';
 import { GetDishesFilterDto } from './dto/get-dishes-filter.dto';
 
 @Controller('dishes')
+@UseGuards(AuthGuard())
 export class DishesController {
   constructor(private readonly dishesService: DishesService) {}
 
