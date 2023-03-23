@@ -30,4 +30,12 @@ export class DishesService {
   addDish(createDishDto: CreateDishDto, owner: User): Promise<Dish> {
     return this.dishes.addDish(createDishDto, owner);
   }
+
+  async removeDish(id: string, owner: User): Promise<void> {
+    const result = await this.dishes.delete({ id, owner });
+
+    if (!result.affected) {
+      throw new NotFoundException(`Dish ${id} is not in your cookbook`);
+    }
+  }
 }

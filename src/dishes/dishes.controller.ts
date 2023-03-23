@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Post,
@@ -39,5 +40,10 @@ export class DishesController {
     @GetUser() owner: User,
   ): Promise<Dish> {
     return this.dishesService.addDish(createDishDto, owner);
+  }
+
+  @Delete('/:id')
+  remove(@Param('id') id: string, @GetUser() owner: User): Promise<void> {
+    return this.dishesService.removeDish(id, owner);
   }
 }
