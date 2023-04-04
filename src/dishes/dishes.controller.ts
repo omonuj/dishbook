@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -15,6 +16,7 @@ import { Dish } from './dish.entity';
 import { DishesService } from './dishes.service';
 import { CreateDishDto } from './dto/create-dish.dto';
 import { GetDishesFilterDto } from './dto/get-dishes-filter.dto';
+import { UpdateDishStatusDto } from './dto/update-dish-status.dto';
 
 @Controller('dishes')
 @UseGuards(AuthGuard())
@@ -45,5 +47,14 @@ export class DishesController {
   @Delete('/:id')
   remove(@Param('id') id: string, @GetUser() owner: User): Promise<void> {
     return this.dishesService.removeDish(id, owner);
+  }
+
+  @Patch('/:id/status')
+  setStatus(
+    @Param('id') id: string,
+    @Body() body: UpdateDishStatusDto,
+    @GetUser() owner: User,
+  ): Promise<Dish> {
+    return this.dishesService.setStatus(id, body.status, owner);
   }
 }

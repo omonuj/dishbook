@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from '../auth/user.entity';
+import { DishStatus } from './dish-status.enum';
 import { Dish } from './dish.entity';
 import { DishesRepository } from './dishes.repository';
 import { CreateDishDto } from './dto/create-dish.dto';
@@ -37,5 +38,15 @@ export class DishesService {
     if (!result.affected) {
       throw new NotFoundException(`Dish ${id} is not in your cookbook`);
     }
+  }
+
+  async setStatus(
+    id: string,
+    status: DishStatus,
+    owner: User,
+  ): Promise<Dish> {
+    const dish = await this.findOne(id, owner);
+    dish.status = status;
+    return this.dishes.save(dish);
   }
 }
