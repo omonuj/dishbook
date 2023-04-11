@@ -16,6 +16,6 @@ export class Dish {
   @Column({ type: 'enum', enum: DishStatus, default: DishStatus.PLANNED })
   status: DishStatus;
 
-  @ManyToOne(() => User, { eager: false })
+  @ManyToOne(() => User, (user) => user.dishes, { eager: false })
   owner: User;
 }

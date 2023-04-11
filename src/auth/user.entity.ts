@@ -1,7 +1,9 @@
+import { Dish } from '../dishes/dish.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
@@ -18,4 +20,7 @@ export class User {
 
   @CreateDateColumn()
   joinedAt: Date;
+
+  @OneToMany(() => Dish, (dish) => dish.owner)
+  dishes: Dish[];
 }
