@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import { User } from '../auth/user.entity';
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { DishStatus } from './dish-status.enum';
@@ -17,5 +18,6 @@ export class Dish {
   status: DishStatus;
 
   @ManyToOne(() => User, (user) => user.dishes, { eager: false })
+  @Exclude()
   owner: User;
 }
