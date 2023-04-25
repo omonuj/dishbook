@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Logger,
   Param,
   Patch,
   Post,
@@ -21,6 +22,8 @@ import { UpdateDishStatusDto } from './dto/update-dish-status.dto';
 @Controller('dishes')
 @UseGuards(AuthGuard())
 export class DishesController {
+  private readonly logger = new Logger(DishesController.name);
+
   constructor(private readonly dishesService: DishesService) {}
 
   @Get()
@@ -28,6 +31,9 @@ export class DishesController {
     @Query() filterDto: GetDishesFilterDto,
     @GetUser() owner: User,
   ): Promise<Dish[]> {
+    this.logger.debug(
+      `List dishes for ${owner.username} with ${JSON.stringify(filterDto)}`,
+    );
     return this.dishesService.listDishes(filterDto, owner);
   }
 
@@ -41,6 +47,9 @@ export class DishesController {
     @Body() createDishDto: CreateDishDto,
     @GetUser() owner: User,
   ): Promise<Dish> {
+    this.logger.debug(
+      `${owner.username} added dish ${JSON.stringify(createDishDto)}`,
+    );
     return this.dishesService.addDish(createDishDto, owner);
   }
 
