@@ -1,6 +1,7 @@
 import {
   ConflictException,
   InternalServerErrorException,
+  Logger,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { EntityRepository, Repository } from 'typeorm';
@@ -11,6 +12,8 @@ const UNIQUE_VIOLATION_CODE = '23505';
 
 @EntityRepository(User)
 export class UsersRepository extends Repository<User> {
+  private readonly logger = new Logger(UsersRepository.name);
+
   async register(authCredentialsDto: AuthCredentialsDto): Promise<void> {
     const { username, password } = authCredentialsDto;
 
@@ -23,6 +26,7 @@ export class UsersRepository extends Repository<User> {
       if (error.code === UNIQUE_VIOLATION_CODE) {
         throw new ConflictException('That username is taken');
       }
+      this.logger.error('Could not register user', error.stack);
       throw new InternalServerErrorException();
     }
   }

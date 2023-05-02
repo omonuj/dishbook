@@ -4,9 +4,12 @@ import { CreateDishDto } from './dto/create-dish.dto';
 import { GetDishesFilterDto } from './dto/get-dishes-filter.dto';
 import { DishStatus } from './dish-status.enum';
 import { Dish } from './dish.entity';
+import { InternalServerErrorException, Logger } from '@nestjs/common';
 
 @EntityRepository(Dish)
 export class DishesRepository extends Repository<Dish> {
+  private readonly logger = new Logger(DishesRepository.name);
+
   async findDishes(
     filterDto: GetDishesFilterDto,
     owner: User,
@@ -28,7 +31,17 @@ export class DishesRepository extends Repository<Dish> {
       );
     }
 
-    return qb.getMany();
+    try {
+      return await qb.getMany();
+    } catch (error) {
+      this.logger.error(
+        `Failed to list dishes for ${owner.username} (filters=${JSON.stringify(
+          filterDto,
+        )})`,
+        error.stack,
+      );
+      throw new InternalServerErrorException();
+    }
   }
 
   async addDish(createDishDto: CreateDishDto, owner: User): Promise<Dish> {
