@@ -1,4 +1,6 @@
+import { NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { DishStatus } from './dish-status.enum';
 import { DishesRepository } from './dishes.repository';
 import { DishesService } from './dishes.service';
 
@@ -37,6 +39,28 @@ describe('DishesService', () => {
 
       await expect(service.listDishes(null, sampleOwner)).resolves.toBe(
         expected,
+      );
+    });
+  });
+
+  describe('findOne', () => {
+    it('returns the dish when the repository finds it', async () => {
+      const dish = {
+        id: 'd1',
+        name: 'Ramen',
+        description: 'Broth, noodles',
+        status: DishStatus.PLANNED,
+      };
+      repo.findOne.mockResolvedValue(dish);
+
+      await expect(service.findOne('d1', sampleOwner)).resolves.toEqual(dish);
+    });
+
+    it('throws NotFoundException when the dish is missing', async () => {
+      repo.findOne.mockResolvedValue(undefined);
+
+      await expect(service.findOne('missing', sampleOwner)).rejects.toThrow(
+        NotFoundException,
       );
     });
   });
