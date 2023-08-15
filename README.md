@@ -2,15 +2,25 @@
 
 Personal cookbook API. Track dishes you want to plan, cook, and serve.
 
+## Setup
+
+```bash
+cp .env.development.example .env.development
+npm install
+npm run start
+```
+
 ## Auth
 
-- `POST /auth/register` — create a user account
-- `POST /auth/login` — exchange username and password for a bearer token
+- `POST /api/auth/register` — create a user account
+- `POST /api/auth/login` — exchange username and password for a bearer token
 
 ## Dishes
 
 All dishes routes require `Authorization: Bearer <token>`.
 
-- `GET /dishes` — list the caller's dishes
-- `GET /dishes/:id` — fetch one dish by id
-- `POST /dishes` — add a new dish
+- `GET /api/dishes` — list the caller's dishes (optional `?status=` and `?query=`)
+- `GET /api/dishes/:id` — fetch one dish by id
+- `POST /api/dishes` — add a new dish
+- `PATCH /api/dishes/:id/status` — move a dish to PLANNED, COOKING, or SERVED
+- `DELETE /api/dishes/:id` — remove a dish
