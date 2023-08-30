@@ -16,16 +16,22 @@ const envFile = `.env.${process.env.NODE_ENV ?? 'development'}`;
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: 'postgres' as const,
-        host: config.get<string>('DB_HOST'),
-        port: config.get<number>('DB_PORT'),
-        username: config.get<string>('DB_USERNAME'),
-        password: config.get<string>('DB_PASSWORD'),
-        database: config.get<string>('DB_DATABASE'),
-        autoLoadEntities: true,
-        synchronize: true,
-      }),
+      useFactory: (config: ConfigService) => {
+        const useSsl = config.get<boolean>('DB_SSL');
+
+        return {
+          type: 'postgres' as const,
+          host: config.get<string>('DB_HOST'),
+          port: config.get<number>('DB_PORT'),
+          username: config.get<string>('DB_USERNAME'),
+          password: config.get<string>('DB_PASSWORD'),
+          database: config.get<string>('DB_DATABASE'),
+          autoLoadEntities: true,
+          synchronize: true,
+          ssl: useSsl,
+          extra: useSsl ? { ssl: { rejectUnauthorized: false } } : undefined,
+        };
+      },
     }),
     AuthModule,
     DishesModule,
