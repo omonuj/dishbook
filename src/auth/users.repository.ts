@@ -9,6 +9,7 @@ import { AuthCredentialsDto } from './dto/auth-credentials.dto';
 import { User } from './user.entity';
 
 const UNIQUE_VIOLATION_CODE = '23505';
+const PASSWORD_WORK_FACTOR = 12;
 
 @EntityRepository(User)
 export class UsersRepository extends Repository<User> {
@@ -17,7 +18,7 @@ export class UsersRepository extends Repository<User> {
   async register(authCredentialsDto: AuthCredentialsDto): Promise<void> {
     const { username, password } = authCredentialsDto;
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, PASSWORD_WORK_FACTOR);
     const user = this.create({ username, password: hashedPassword });
 
     try {
