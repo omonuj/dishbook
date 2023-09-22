@@ -5,6 +5,7 @@ import {
   Get,
   Logger,
   Param,
+  ParseUUIDPipe,
   Patch,
   Post,
   Query,
@@ -38,7 +39,10 @@ export class DishesController {
   }
 
   @Get('/:id')
-  findOne(@Param('id') id: string, @GetUser() owner: User): Promise<Dish> {
+  findOne(
+    @Param('id', ParseUUIDPipe) id: string,
+    @GetUser() owner: User,
+  ): Promise<Dish> {
     return this.dishesService.findOne(id, owner);
   }
 
@@ -54,13 +58,16 @@ export class DishesController {
   }
 
   @Delete('/:id')
-  remove(@Param('id') id: string, @GetUser() owner: User): Promise<void> {
+  remove(
+    @Param('id', ParseUUIDPipe) id: string,
+    @GetUser() owner: User,
+  ): Promise<void> {
     return this.dishesService.removeDish(id, owner);
   }
 
   @Patch('/:id/status')
   setStatus(
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() body: UpdateDishStatusDto,
     @GetUser() owner: User,
   ): Promise<Dish> {
