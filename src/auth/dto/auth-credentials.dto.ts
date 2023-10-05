@@ -6,6 +6,9 @@ export class AuthCredentialsDto {
   @IsString()
   @MinLength(3)
   @MaxLength(24)
+  @Matches(/^[a-zA-Z0-9._-]+$/, {
+    message: 'username may contain letters, digits, dot, underscore and dash',
+  })
   username: string;
 
   @IsString()
