@@ -27,7 +27,7 @@ const envFile = `.env.${process.env.NODE_ENV ?? 'development'}`;
           password: config.get<string>('DB_PASSWORD'),
           database: config.get<string>('DB_DATABASE'),
           autoLoadEntities: true,
-          synchronize: true,
+          synchronize: config.get<string>('NODE_ENV') !== 'production',
           ssl: useSsl,
           extra: useSsl ? { ssl: { rejectUnauthorized: false } } : undefined,
         };
