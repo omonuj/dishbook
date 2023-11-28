@@ -10,6 +10,13 @@ npm install
 npm run start
 ```
 
+## Docker
+
+```bash
+docker build -t dishbook .
+docker run --rm -p 3000:3000 --env-file .env.production dishbook
+```
+
 ## Auth
 
 - `POST /api/auth/register` — create a user account
