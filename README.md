@@ -7,8 +7,10 @@ Personal cookbook API. Track dishes you want to plan, cook, and serve.
 ```bash
 cp .env.development.example .env.development
 npm install
-npm run start
+npm run dev
 ```
+
+The API listens on `PORT` (default 3000) and exposes everything under `/api`.
 
 ## Docker
 
@@ -31,3 +33,10 @@ All dishes routes require `Authorization: Bearer <token>`.
 - `POST /api/dishes` — add a new dish
 - `PATCH /api/dishes/:id/status` — move a dish to PLANNED, COOKING, or SERVED
 - `DELETE /api/dishes/:id` — remove a dish
+
+## Tests
+
+```bash
+npm test
+npm run test:e2e
+```
